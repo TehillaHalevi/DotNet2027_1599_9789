@@ -15,9 +15,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Bo\" />
     <Folder Include="BlApi\" />
     <Folder Include="BlImplementation\" />
+    <Folder Include="Bo\Exceptions\" />
   </ItemGroup>
 
   <ItemGroup>

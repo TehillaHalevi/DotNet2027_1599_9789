@@ -5,6 +5,8 @@ using Tools;
 using System.Reflection;
 using static Dal.DataSource;
 
+using static Dal.DataSource;
+
 namespace Dal
 {
     internal class ExamImplementation : IExam
@@ -37,15 +39,10 @@ namespace Dal
             if (findExam == null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
-            , $"Not found exam {id} to delete");
+               , $"Not found exam {id} to delete");
+                
                 throw new NotExistException($"A exam of Id: {id} not exist");
             }
-            var newExams = (from exam in exams
-                            where exam.examId != id
-                            select exam
-                           ).ToList();
-
-            exams =newExams;
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
             , "The exam was successfully deleted with ID: " + id);
         }
@@ -84,13 +81,10 @@ namespace Dal
 
         public List<Exam?> ReadAll(Func<Exam, bool>? filter = null)
         {
-
-            if (filter==null)
-            {
-                LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name, "ReadAll exam");
-                return new List<Exam>(exams);
-            }
-            LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name, "ReadAll exam by filter");
+            LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name, "ReadAll exam");
+            if(filter == null)
+            return new List<Exam>(exams);
+        
 
             var listExams =(from exam in exams
                            where filter(exam)
@@ -114,11 +108,11 @@ namespace Dal
             if (findExam == null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
-              , $"Not found exam {item.examId} to update");
+               , $"Not found exam {item.examId} to update");
+               
                 throw new NotExistException($"A exam of Id: {item.examId} not exist");
             }
-            Delete(item.examId);
-            exams.Add(item);
+
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
             , "The exam was successfully updated with ID: " + item.examId);
 

@@ -1,6 +1,7 @@
 
 ﻿namespace DO;
 
-public enum QuestionTopic { MATH, ENGLISH,HISTORY }
+
+public enum QuestionTopic { MATH, ENGLISH, HISTORY }
 
 ﻿

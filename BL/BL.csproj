@@ -17,6 +17,7 @@
   <ItemGroup>
     <Folder Include="Bo\" />
     <Folder Include="BlApi\" />
+    <Folder Include="BlImplementation\" />
   </ItemGroup>
 
   <ItemGroup>

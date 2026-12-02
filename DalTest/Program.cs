@@ -180,7 +180,7 @@ namespace DalTest
 
             return (QuestionTopic)subjectNumber;
         }
-        private static ExamTopic GetExamTopic()
+        private static QuestionTopic GetExamTopic()
         {
             Console.WriteLine("Choose question subject:");
             Console.WriteLine("0. Math");
@@ -189,7 +189,7 @@ namespace DalTest
 
             int subjectNumber = GetIntInput("Enter subject number: ");
 
-            return (ExamTopic)subjectNumber;
+            return (QuestionTopic)subjectNumber;
         }
         private static DateTime GetDateTimeInput(string message)
         {
@@ -261,7 +261,7 @@ namespace DalTest
         private static Exam GetExam(bool isupdate)
         {
             int id = GetIntInput("Enter test Id: ");
-            ExamTopic subject = GetExamTopic();
+            QuestionTopic subject = GetExamTopic();
             DateTime testDate = GetDateTimeInput("Enter test date: ");
             int questionCount = GetIntInput("Enter question count: ");
 

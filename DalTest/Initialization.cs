@@ -91,7 +91,7 @@ namespace DalTest
         }
         private static void CreateExam()
         {
-            s_dal.Exam.Create(new Exam(0, ExamTopic.MATH, DateTime.Now,5));
+            s_dal.Exam.Create(new Exam(0, QuestionTopic.MATH, DateTime.Now,5));
         }
     }
 }

@@ -75,11 +75,11 @@ namespace DalTest
 
         private static void CreateStudents()
         {
-            s_dal.Student.Create(new Student(111, "sari", 1, 9));
-            s_dal.Student.Create(new Student(222, "Tehilla", 2, 9));
-            s_dal.Student.Create(new Student(333, "Tamar", 2, 8));
-            s_dal.Student.Create(new Student(444, "Yael", 3, 7));
-            s_dal.Student.Create(new Student(555, "Dasi", 4, 8));
+            s_dal.Student.Create(new Student(111, "sari", 101, 9));
+            s_dal.Student.Create(new Student(222, "Tehilla", 102, 9));
+            s_dal.Student.Create(new Student(333, "Tamar", 103, 8));
+            s_dal.Student.Create(new Student(444, "Yael", 104, 7));
+            s_dal.Student.Create(new Student(555, "Dasi", 105, 8));
         }
         private static void CreateQuestion()
         {

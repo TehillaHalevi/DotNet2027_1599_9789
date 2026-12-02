@@ -9,6 +9,7 @@ namespace Dal
 {
     internal class AnswerImplementation : IAnswer
     {
+        //פונקציה שמקבלת אוביקט מסוג Answer ומוסיפה אותה למאגר ומחזירה את המזהה שלה
         public int Create(Answer item)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
@@ -20,6 +21,7 @@ namespace Dal
             return ans.answerId;
         }
 
+        //פונקציה שמקבלת id ומוחקת את הAnswer שהid שלה זהה לid שקיבל
         public void Delete(int id)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
@@ -44,6 +46,7 @@ namespace Dal
 
         }
 
+        //פונקציה המקבלת id ומחזירה את הAnswer שהמזהה שלה זהה לid שקיבל
         public Answer? Read(int id)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
@@ -60,6 +63,7 @@ namespace Dal
             return findAns;
         }
 
+        //פונקציה שמקבלת תנאי ומחזירה Answer שעומד בתנאי הזה
         public Answer? Read(Func<Answer, bool> filter)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
@@ -76,7 +80,7 @@ namespace Dal
             return findAns;
         }
 
-
+        //פונקציה שיכולה לקבל פונקצית תנאי- לא חובה ומחזירה רשימה שלAnswer  שעונים על התנאי , אם לא קיבל מחזיר את כל הרשימה
         public List<Answer?> ReadAll(Func<Answer, bool>? filter = null)
         {
             if (filter == null)
@@ -91,6 +95,7 @@ namespace Dal
             return listAnswers;
         }
 
+        //פונקציה שמקבלת אוביקט מסוג Answer ומעדכנת אותו במקום הAnswer שהid שלו זהה לid של הAnswer שקיבל
         public void Update(Answer item)
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name

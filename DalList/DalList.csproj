@@ -6,11 +6,6 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Dal</RootNamespace>
     <RootNamespace>"Dal"</RootNamespace>
-	  <!--<BaseOutputPath>$(SolutionDir)\bin\</BaseOutputPath>
-	  <OutputPath>$(SolutionDir)\bin\</OutputPath>
-	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-	  <UseCommonOutputDirectory>true</UseCommonOutputDirectory>-->
   </PropertyGroup>
 
   <ItemGroup>

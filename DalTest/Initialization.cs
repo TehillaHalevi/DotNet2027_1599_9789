@@ -75,11 +75,11 @@ namespace DalTest
 
         private static void CreateStudents()
         {
-            s_dal.Student.Create(new Student(111, "sari", 1, 9));
-            s_dal.Student.Create(new Student(222, "Tehilla", 2, 9));
-            s_dal.Student.Create(new Student(333, "Tamar", 2, 8));
-            s_dal.Student.Create(new Student(444, "Yael", 3, 7));
-            s_dal.Student.Create(new Student(555, "Dasi", 4, 8));
+            s_dal.Student.Create(new Student(111, "sari", 100, 9));
+            s_dal.Student.Create(new Student(222, "Tehilla", 100, 9));
+            s_dal.Student.Create(new Student(333, "Tamar", 100, 8));
+            s_dal.Student.Create(new Student(444, "Yael", 100, 7));
+            s_dal.Student.Create(new Student(555, "Dasi", 100, 8));
         }
         private static void CreateQuestion()
         {
@@ -91,7 +91,7 @@ namespace DalTest
         }
         private static void CreateExam()
         {
-            s_dal.Exam.Create(new Exam(0, ExamTopic.MATH, DateTime.Now,5));
+            s_dal.Exam.Create(new Exam(0, QuestionTopic.MATH, DateTime.Now,5));
         }
     }
 }

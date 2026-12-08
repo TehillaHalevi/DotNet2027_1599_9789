@@ -8,7 +8,7 @@ namespace BO
 {
     public class Question
     {
-        public int QuestionId { get; set; }
+        public int questionId { get; set; }
         public QuestionTopic questionTopic { get; set; }
         public string QuestionContent { get; set; }
         public int CorrectAnsId { get; set; }

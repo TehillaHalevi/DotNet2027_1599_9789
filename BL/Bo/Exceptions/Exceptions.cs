@@ -24,5 +24,10 @@ namespace Bo.Exceptions
             public BlInvalidInputException(string? message) : base(message) { }
             public BlInvalidInputException(string message, Exception innerException) : base(message, innerException) { }
         }
+        public class BlInvalidCorrectAnsCountException : Exception
+        {
+            public BlInvalidCorrectAnsCountException(string? message) : base(message) { }
+            public BlInvalidCorrectAnsCountException(string message, Exception innerException) : base(message, innerException) { }
+        }
     }
 }

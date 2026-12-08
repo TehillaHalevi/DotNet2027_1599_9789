@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Bo
+namespace BO
 {
     public class Exam
     {
         public int ExamId { get; set; }
-        public QuestionTopic ExamTopicId { get; set; }
+        public QuestionTopic ExamTopic { get; set; }
         public DateTime ExamDate { get; set; }
         public int NumberOfQuestions { get; set; }
 

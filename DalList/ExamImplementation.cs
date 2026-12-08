@@ -5,8 +5,6 @@ using Tools;
 using System.Reflection;
 using static Dal.DataSource;
 
-using static Dal.DataSource;
-
 namespace Dal
 {
     internal class ExamImplementation : IExam
@@ -96,15 +94,9 @@ namespace Dal
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
             , "Update exam " + item.examId);
-            var findExam = from exam in exams
-                           where exam.examId == item.examId
-                           select new
-                           {
-                               examId = exam.examId,
-                               examTopic = exam.examTopic,
-                               examDate = exam.examDate,
-                               numberOfQuestions = exam.numberOfQuestions
-                           };
+            var findExam = (from exam in exams
+                            where exam.examId == item.examId
+                            select exam).FirstOrDefault();
             if (findExam == null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name

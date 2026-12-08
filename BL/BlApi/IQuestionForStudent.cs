@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BlApi
 {
-    internal interface IQuestionForStudent
+    public interface IQuestionForStudent
     {
     }
 }

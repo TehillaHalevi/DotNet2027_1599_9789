@@ -43,7 +43,6 @@ namespace Dal
             answers=listAnswers;
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
             , "The anser was successfully deleted with ID: " + id);
-
         }
 
         //פונקציה המקבלת id ומחזירה את הAnswer שהמזהה שלה זהה לid שקיבל

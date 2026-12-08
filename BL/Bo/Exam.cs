@@ -9,7 +9,7 @@ namespace Bo
     public class Exam
     {
         public int ExamId { get; set; }
-        public QuestionTopic ExamTopicId { get; set; }
+        public QuestionTopic ExamTopic { get; set; }
         public DateTime ExamDate { get; set; }
         public int NumberOfQuestions { get; set; }
 

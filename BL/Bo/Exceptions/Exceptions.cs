@@ -4,17 +4,21 @@ namespace Bo.Exceptions
     [Serializable]
     class Exceptions
     {
+        [Serializable]
         public class BlExistsIDException : Exception
         {
             public BlExistsIDException(string? message) : base(message) { }
             public BlExistsIDException(string message, Exception innerException) : base(message, innerException) { }
         }
 
+        [Serializable]
         public class BlNotExistException : Exception
         {
             public BlNotExistException(string? message) : base(message) { }
             public BlNotExistException(string message, Exception innerException) : base(message, innerException) { }
         }
+
+        [Serializable]
         public class BlInvalidInputException : Exception
         {
             public BlInvalidInputException(string? message) : base(message) { }

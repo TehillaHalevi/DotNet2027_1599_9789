@@ -7,10 +7,11 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Bo
+namespace BO
 {
     static internal class Tools
     {
+        
         public static string ToStringProperty<T>(this T item)
         {
             if (item is null)
@@ -91,4 +92,47 @@ namespace Bo
         }
     }
     
+
+        public static TRecord ConvertToRecord<TClass, TRecord>(this TClass obj)
+        {
+            var constructor = typeof(TRecord).GetConstructors().First();
+
+            var parameters = constructor.GetParameters();
+
+            var values = parameters.Select(p =>
+            {
+                var property = typeof(TClass).GetProperty(
+                    p.Name,
+                    BindingFlags.IgnoreCase |
+                    BindingFlags.Public |
+                    BindingFlags.Instance);
+
+                return property?.GetValue(obj);
+            }).ToArray();
+
+            return (TRecord)constructor.Invoke(values);
+        }
+
+        public static BO.Answer ConvertToAnswerClass(this DO.Answer dalAnswer)
+        {
+            BO.Answer answer = new BO.Answer();
+            answer.AnswerId= dalAnswer.answerId;
+            answer.AnswerContent= dalAnswer.answerContent;
+            answer.QuestionId= dalAnswer.questionId;
+
+            return answer;
+        }
+
+        public static BO.Exam ConvertToExamClass(this DO.Exam dalExam)
+        {
+            BO.Exam exam = new BO.Exam();
+            exam.ExamId = dalExam.examId;
+            exam.ExamDate=dalExam.examDate;
+            exam.ExamTopic = dalExam.examTopic.ConvertEnum<DO.QuestionTopic,BO.QuestionTopic>();
+            exam.NumberOfQuestions = dalExam.numberOfQuestions;
+
+            return exam;
+        }
+    }
+}
 

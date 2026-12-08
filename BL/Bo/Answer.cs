@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace Bo
+namespace BO
 {
     public class Answer
     {
@@ -13,7 +13,6 @@ namespace Bo
         public int QuestionId { get; set; }
         public string AnswerContent { get; set; }
         public bool CorrectAns { get; set; }
-
         public override string ToString() => this.ToStringProperty();
     }
 }

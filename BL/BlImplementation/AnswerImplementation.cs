@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Tools;
-using static Bo.Exceptions.Exceptions;
+using static BO.Exceptions.Exceptions;
 
 namespace BlImplementation
 {

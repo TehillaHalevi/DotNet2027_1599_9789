@@ -1,5 +1,5 @@
 ﻿
-namespace Bo.Exceptions
+namespace BO.Exceptions
 {
     [Serializable]
     class Exceptions

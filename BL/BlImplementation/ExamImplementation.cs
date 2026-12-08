@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static Bo.Exceptions.Exceptions;
+using static BO.Exceptions.Exceptions;
 
 namespace BlImplementation
 {

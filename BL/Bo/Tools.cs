@@ -77,42 +77,14 @@ namespace BO
         //פונקצית המרהנ של question מrecord לclass
         public static Question ConvertToQuestionClass(this DO.Question question)
         {
-            Bo.Question convertedQuestion = new Bo.Question();
+            BO.Question convertedQuestion = new BO.Question();
             convertedQuestion.questionId=question.questionId;
-            convertedQuestion.questionTopic = question.questionTopic.ConvertEnum<DO.QuestionTopic,Bo.QuestionTopic>();
+            convertedQuestion.questionTopic = question.questionTopic.ConvertEnum<DO.QuestionTopic,BO.QuestionTopic>();
             convertedQuestion.QuestionContent = question.questionContent;
             convertedQuestion.CorrectAnsId = question.correctAnsId;
             return convertedQuestion;
         }
-        public static Answer ConvertToAnswerClass(this DO.Answer answer)
-        { 
-            return new Bo.Answer();
-        }
-
-        }
-    }
-    
-
-        public static TRecord ConvertToRecord<TClass, TRecord>(this TClass obj)
-        {
-            var constructor = typeof(TRecord).GetConstructors().First();
-
-            var parameters = constructor.GetParameters();
-
-            var values = parameters.Select(p =>
-            {
-                var property = typeof(TClass).GetProperty(
-                    p.Name,
-                    BindingFlags.IgnoreCase |
-                    BindingFlags.Public |
-                    BindingFlags.Instance);
-
-                return property?.GetValue(obj);
-            }).ToArray();
-
-            return (TRecord)constructor.Invoke(values);
-        }
-
+        
         public static BO.Answer ConvertToAnswerClass(this DO.Answer dalAnswer)
         {
             BO.Answer answer = new BO.Answer();

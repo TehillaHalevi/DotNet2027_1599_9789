@@ -1,37 +1,37 @@
 ﻿using BlApi;
-using Bo;
+using BO;
 using DO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static Bo.Exceptions.Exceptions;
+using static BO.Exceptions.Exceptions;
 
 namespace BlImplementation
 {
     internal class QuestionImplementation : IQuestion
     {
         private DalApi.IDal s_dal = DalApi.Factory.Get;
-        public int Create(Bo.Question question)
+        public int Create(BO.Question question)
         {
             //בודקת אם יש כמה תשובות נכונות זורקת שגיאה
             int count = 0;
-            for (int i = 0; i < question.answerList.Count; i++)
-                if (question.answerList[i].CorrectAns)
+            for (int i = 0; i < question.AnswerList.Count; i++)
+                if (question.AnswerList[i].CorrectAns)
                     count++;
             if (count != 1)
                 throw new BlInvalidCorrectAnsCountException("BlInvalidCorrectAnsCount");
             //יוצרת שאלה חדשה כשעדין אין לנו את המזהה של התשובה הנכונה(עושה את זה עם הפונקצית המרה לrecord)
-            int questionId = s_dal.Question.Create(Bo.Tools.ConvertToRecord<Bo.Question, DO.Question>(question));
+            int questionId = s_dal.Question.Create(BO.Tools.ConvertToRecord<BO.Question, DO.Question>(question));
             //מקבלת את השאלה כאוביקט כדי שאחר כך נוכל לעדכן את המזההה של התשובה הנכונה 
             DO.Question newQuestion = s_dal.Question.Read(questionId);
             // עוברת על הרשימה של התשובות שקיבל מכניס אותם לרשימה של התשובות ושומר את המזהה של התשובה הנכונה(לפי המזהה הרץ)
             int correctAnsId = 0;
-            for (int i = 0; i < question.answerList.Count; i++)
+            for (int i = 0; i < question.AnswerList.Count; i++)
             {
-                int answerId = s_dal.Answer.Create(Bo.Tools.ConvertToRecord<Bo.Answer, DO.Answer>(question.answerList[i]));
-                if(question.answerList[i].CorrectAns)
+                int answerId = s_dal.Answer.Create(BO.Tools.ConvertToRecord<BO.Answer, DO.Answer>(question.AnswerList[i]));
+                if(question.AnswerList[i].CorrectAns)
                     correctAnsId= answerId;
             }
             //משנה את המזהה של התשובה הנכונה לפי מה שמצא קודם
@@ -51,48 +51,48 @@ namespace BlImplementation
             //מוחק גם את השאלה עצמה
             s_dal.Question.Delete(id);
         }
-        public Bo.Question? Read(int id)
+        public BO.Question? Read(int id)
         {
            DO.Question dQ = s_dal.Question.Read(id);
            if (dQ == null)
                 return null;
-            Bo.Question bQ = Bo.Tools.ConvertToQuestionClass(dQ);
+            BO.Question bQ = BO.Tools.ConvertToQuestionClass(dQ);
             List<DO.Answer> answers = s_dal.Answer.ReadAll((DO.Answer ans) => { return ans.questionId == id; });
-            bQ.answerList = new List<Bo.Answer>();
+            bQ.AnswerList = new List<BO.Answer>();
             foreach (DO.Answer answer in answers)
             {
-                bQ.answerList.Add(Bo.Tools.ConvertToAnswerClass(answer));
+                bQ.AnswerList.Add(BO.Tools.ConvertToAnswerClass(answer));
             }
             return bQ;
         }
-        public Bo.Question? Read(Func<Bo.Question, bool> filter)
+        public BO.Question? Read(Func<BO.Question, bool> filter)
         {
             DO.Question dQ = s_dal.Question.Read(
-                doQuestion => filter(Bo.Tools.ConvertToQuestionClass(doQuestion))
+                doQuestion => filter(BO.Tools.ConvertToQuestionClass(doQuestion))
             );
             if (dQ == null)
                 return null;
-            Bo.Question bQ = Bo.Tools.ConvertToQuestionClass(dQ);
+            BO.Question bQ = BO.Tools.ConvertToQuestionClass(dQ);
             List<DO.Answer> answers = s_dal.Answer.ReadAll((DO.Answer ans) => { return ans.questionId == bQ.questionId; });
-            bQ.answerList = new List<Bo.Answer>();
+            bQ.AnswerList = new List<BO.Answer>();
             foreach (DO.Answer answer in answers)
             {
-                bQ.answerList.Add(Bo.Tools.ConvertToAnswerClass(answer));
+                bQ.AnswerList.Add(BO.Tools.ConvertToAnswerClass(answer));
             }
             return bQ;
         }
-        public List<Bo.Question?> ReadAll(Func<Bo.Question, bool>? filter = null)
+        public List<BO.Question?> ReadAll(Func<BO.Question, bool>? filter = null)
         {
          
             List<DO.Question> dQuestions = s_dal.Question.ReadAll();
 
-            List<Bo.Question> boQuestions = new List<Bo.Question>();
+            List<BO.Question> boQuestions = new List<BO.Question>();
 
             foreach (DO.Question dQuestion in dQuestions)
             {
                 // המרת השאלה מ-DO ל-BO
-                Bo.Question? question =
-                    Bo.Tools.ConvertToQuestionClass(dQuestion);
+                BO.Question? question =
+                    BO.Tools.ConvertToQuestionClass(dQuestion);
 
                 if (question == null)
                     continue;
@@ -103,9 +103,9 @@ namespace BlImplementation
                 );
 
                 // המרת התשובות מ-DO ל-BO
-                question.answerList = dAnswers
-                    .Select(answer => Bo.Tools.ConvertToAnswerClass(answer))
-                    .OfType<Bo.Answer>()
+                question.AnswerList = dAnswers
+                    .Select(answer => BO.Tools.ConvertToAnswerClass(answer))
+                    .OfType<BO.Answer>()
                     .ToList();
 
                 // הפעלת הפילטר, אם נשלח
@@ -118,27 +118,27 @@ namespace BlImplementation
         
         
 
-        public void Update(Bo.Question question)
+        public void Update(BO.Question question)
         {
             //בודקת אם יש כמה תשובות נכונות זורקת שגיאה
             int count = 0,correctAnsId=0;
-            for (int i = 0; i < question.answerList.Count; i++)
-                if (question.answerList[i].CorrectAns)
+            for (int i = 0; i < question.AnswerList.Count; i++)
+                if (question.AnswerList[i].CorrectAns)
                 {
                     count++;
-                    correctAnsId= question.answerList[i].AnswerId;
+                    correctAnsId= question.AnswerList[i].AnswerId;
                 }
             if (count != 1)
                 throw new BlInvalidCorrectAnsCountException("BlInvalidCorrectAnsCount");
             //יוצרת שאלה חדשה עושה את זה עם הפונקצית המרה לrecord
-            int questionId = s_dal.Question.Create(Bo.Tools.ConvertToRecord<Bo.Question, DO.Question>(question));
+            int questionId = s_dal.Question.Create(BO.Tools.ConvertToRecord<BO.Question, DO.Question>(question));
             //מקבלת את השאלה כאוביקט כדי שאחר כך נוכל לעדכן את המזההה של התשובה הנכונה 
             DO.Question newQuestion = s_dal.Question.Read(questionId);
 
             
-            for (int i = 0; i < question.answerList.Count; i++)
+            for (int i = 0; i < question.AnswerList.Count; i++)
             {
-                s_dal.Answer.Update(Bo.Tools.ConvertToRecord<Bo.Answer, DO.Answer>(question.answerList[i]));
+                s_dal.Answer.Update(BO.Tools.ConvertToRecord<BO.Answer, DO.Answer>(question.AnswerList[i]));
             }
             //משנה את המזהה של התשובה הנכונה אם בו היה השינוי
             newQuestion = newQuestion with { correctAnsId = correctAnsId };

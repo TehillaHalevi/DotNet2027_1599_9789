@@ -99,8 +99,7 @@ namespace BlImplementation
 
                 // שליפת התשובות השייכות לשאלה הנוכחית
                 List<DO.Answer> dAnswers = s_dal.Answer.ReadAll(
-                    answer => answer.questionId == dQuestion.questionId
-                );
+                    answer => answer.questionId == dQuestion.questionId);
 
                 // המרת התשובות מ-DO ל-BO
                 question.AnswerList = dAnswers

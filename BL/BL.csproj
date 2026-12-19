@@ -16,8 +16,7 @@
 
   <ItemGroup>
     <Folder Include="BlApi\" />
-    <Folder Include="BlImplementation\" />
-    <Folder Include="Bo\Exceptions\" />
+    <Folder Include="BO\Exceptions\" />
   </ItemGroup>
 
   <ItemGroup>

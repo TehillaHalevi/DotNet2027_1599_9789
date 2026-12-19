@@ -26,11 +26,9 @@ namespace Dal
         {
             LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name
              , "Delete exam " + id);
-            var findAns=from ans in answers
-                       where ans.answerId == id
-                       select new{
-                           answerId = ans.answerId,questionId=ans.questionId, answerContent=ans.answerContent
-                       };
+            var findAns = (from ans in answers
+                                        where ans.answerId == id
+                                        select ans).FirstOrDefault();
             if (findAns == null)
             {
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod().DeclaringType.FullName, MethodBase.GetCurrentMethod().Name

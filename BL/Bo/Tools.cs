@@ -4,13 +4,15 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Bo
+namespace BO
 {
     static internal class Tools
     {
+        
         public static string ToStringProperty<T>(this T item)
         {
             if (item is null)
@@ -76,18 +78,45 @@ namespace Bo
         //פונקצית המרהנ של question מrecord לclass
         public static Question ConvertToQuestionClass(this DO.Question question)
         {
-            Bo.Question convertedQuestion = new Bo.Question();
+            BO.Question convertedQuestion = new BO.Question();
             convertedQuestion.questionId=question.questionId;
-            convertedQuestion.questionTopic = question.questionTopic.ConvertEnum<DO.QuestionTopic,Bo.QuestionTopic>();
+            convertedQuestion.questionTopic = question.questionTopic.ConvertEnum<DO.QuestionTopic,BO.QuestionTopic>();
             convertedQuestion.QuestionContent = question.questionContent;
             convertedQuestion.CorrectAnsId = question.correctAnsId;
             return convertedQuestion;
         }
-        public static Answer ConvertToAnswerClass(this DO.Answer answer)
-        { 
-            return new Bo.Answer();
+        
+        public static BO.Answer ConvertToAnswerClass(this DO.Answer dalAnswer)
+        {
+            BO.Answer answer = new BO.Answer();
+            answer.AnswerId= dalAnswer.answerId;
+            answer.AnswerContent= dalAnswer.answerContent;
+            answer.QuestionId= dalAnswer.questionId;
+
+            return answer;
         }
+
+
+        public static BO.Exam ConvertToExamClass(this DO.Exam dalExam)
+        {
+            BO.Exam exam = new BO.Exam();
+            exam.ExamId = dalExam.examId;
+            exam.ExamDate=dalExam.examDate;
+            exam.ExamTopic = dalExam.examTopic.ConvertEnum<DO.QuestionTopic,BO.QuestionTopic>();
+            exam.NumberOfQuestions = dalExam.numberOfQuestions;
+
+            return exam;
+
         }
+        public static BO.Student ConvertToStudentClass(this DO.Student dalStudent)
+        {
+            BO.Student student = new BO.Student();
+            student.StudentId=dalStudent.studentId;
+            student.StudentName=dalStudent.studentName;
+            student.ExamId=dalStudent.ExamId;
+            student.Grade=dalStudent.grade;
+            return student;
     }
-    
+    }
+}
 

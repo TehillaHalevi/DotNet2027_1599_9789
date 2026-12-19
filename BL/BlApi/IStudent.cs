@@ -16,6 +16,6 @@ namespace BlApi
         void Delete(int id);
         List<Exam?> GetTestsForStudent(int id);
         List<Question?> StartTest(Student student);
-        int CheckTest(Student student);
+        void CheckTest(Student student);
     }
 }

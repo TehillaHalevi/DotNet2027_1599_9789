@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -95,6 +96,7 @@ namespace BO
             return answer;
         }
 
+
         public static BO.Exam ConvertToExamClass(this DO.Exam dalExam)
         {
             BO.Exam exam = new BO.Exam();
@@ -104,7 +106,17 @@ namespace BO
             exam.NumberOfQuestions = dalExam.numberOfQuestions;
 
             return exam;
+
         }
+        public static BO.Student ConvertToStudentClass(this DO.Student dalStudent)
+        {
+            BO.Student student = new BO.Student();
+            student.StudentId=dalStudent.studentId;
+            student.StudentName=dalStudent.studentName;
+            student.ExamId=dalStudent.ExamId;
+            student.Grade=dalStudent.grade;
+            return student;
+    }
     }
 }
 

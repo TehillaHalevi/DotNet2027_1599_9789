@@ -16,9 +16,8 @@ namespace BlImplementation
         private ExamImplementation examImplementation = new ExamImplementation();
 
 
-        public int CheckTest(Student student)
+        public void CheckTest(Student student)
         {
-            throw new NotImplementedException();
         }
 
         public int Create(Student student)
